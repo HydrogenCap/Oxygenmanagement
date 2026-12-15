@@ -31,7 +31,7 @@ const Developments = () => {
                     name={project.name}
                     location={project.location}
                     kind={project.kind}
-                    imageLabel={project.imageLabel}
+                    image={project.image}
                   />
                 ))}
               </div>
@@ -50,6 +50,7 @@ const Developments = () => {
               width={1024}
               height={768}
               decoding="async"
+              loading="lazy"
               className="aspect-[4/3] w-full object-cover"
             />
             <div className="flex flex-col justify-center p-6 md:p-10">

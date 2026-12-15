@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+import { Photo } from "@/components/Photo";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Button } from "@/components/ui/button";
 import { developments } from "@/lib/developments";
+import { photos } from "@/lib/photos";
 import { usePageMeta } from "@/lib/usePageMeta";
 
 const Index = () => {
@@ -14,7 +15,7 @@ const Index = () => {
   return (
     <>
       <section aria-labelledby="home-title">
-        <ImagePlaceholder label="Development, exterior" ratio="hero" />
+        <Photo photo={photos.heroLiving} ratio="hero" priority />
         <div className="container-narrow py-12 md:py-20">
           <h1 id="home-title" className="wordmark">
             Oxygen Management
@@ -49,7 +50,7 @@ const Index = () => {
                 name={project.name}
                 location={project.location}
                 kind={project.kind}
-                imageLabel={project.imageLabel}
+                image={project.image}
               />
             ))}
           </div>

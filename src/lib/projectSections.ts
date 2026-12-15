@@ -1,7 +1,7 @@
 export const projectSections = [
-  { id: "before", title: "Before", suffix: "before" },
-  { id: "plans", title: "Plans", suffix: "plans" },
-  { id: "progress", title: "Progress", suffix: "in progress" },
-  { id: "rooms", title: "Finished rooms", suffix: "finished room" },
-  { id: "communal", title: "Communal spaces", suffix: "communal space" },
+  { id: "before", title: "Before" },
+  { id: "plans", title: "Plans" },
+  { id: "progress", title: "Progress" },
+  { id: "rooms", title: "Finished rooms" },
+  { id: "communal", title: "Communal spaces" },
 ] as const;

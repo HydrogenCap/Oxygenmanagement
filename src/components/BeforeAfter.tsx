@@ -1,12 +1,13 @@
 import { useId, useState } from "react";
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+import { Photo } from "@/components/Photo";
+import type { SitePhoto } from "@/lib/photos";
 
 type BeforeAfterProps = {
-  beforeLabel: string;
-  afterLabel: string;
+  before: SitePhoto;
+  after: SitePhoto;
 };
 
-export function BeforeAfter({ beforeLabel, afterLabel }: BeforeAfterProps) {
+export function BeforeAfter({ before, after }: BeforeAfterProps) {
   const [position, setPosition] = useState(50);
   const inputId = useId();
 
@@ -14,10 +15,10 @@ export function BeforeAfter({ beforeLabel, afterLabel }: BeforeAfterProps) {
     <figure>
       <div className="relative aspect-[16/10] overflow-hidden bg-neutral-300">
         <div className="absolute inset-0">
-          <ImagePlaceholder label={beforeLabel} ratio="fill" align="start" />
+          <Photo photo={before} ratio="fill" />
         </div>
         <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>
-          <ImagePlaceholder label={afterLabel} ratio="fill" align="end" />
+          <Photo photo={after} ratio="fill" />
         </div>
         <div
           aria-hidden="true"
@@ -42,7 +43,6 @@ export function BeforeAfter({ beforeLabel, afterLabel }: BeforeAfterProps) {
         <span>Before</span>
         <span>After</span>
       </div>
-      <figcaption className="mt-3 text-sm text-muted-foreground">Placeholder images.</figcaption>
     </figure>
   );
 }
