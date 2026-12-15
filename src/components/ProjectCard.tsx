@@ -5,12 +5,10 @@ import type { SitePhoto } from "@/lib/photos";
 type ProjectCardProps = {
   href: string;
   name: string;
-  location: string;
-  kind: string;
   image: SitePhoto;
 };
 
-export function ProjectCard({ href, name, location, kind, image }: ProjectCardProps) {
+export function ProjectCard({ href, name, image }: ProjectCardProps) {
   return (
     <Link
       to={href}
@@ -20,9 +18,7 @@ export function ProjectCard({ href, name, location, kind, image }: ProjectCardPr
         <Photo photo={image} ratio="card" />
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="eyebrow">{kind}</p>
-        <h3 className="mt-3">{name}</h3>
-        {location !== name ? <p className="mt-2 text-muted-foreground">{location}</p> : null}
+        <h3>{name}</h3>
         <p className="link mt-6">View project</p>
       </div>
     </Link>

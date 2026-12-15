@@ -34,7 +34,7 @@ export const photos = {
   brickStaircase: photo("brick-staircase", "Timber staircase beside a brick wall and a tall window"),
   linenBedroom: photo("linen-bedroom", "Bedroom with white linen and a timber floor"),
   doorwayBedroom: photo("doorway-bedroom", "Bedroom with a timber floor seen through a doorway"),
-  atticBedroom: photo("attic-bedroom", "Attic bedroom with a brick wall and a round window"),
+  atticBedroom: photo("attic-bedroom", "Finished bedroom with white bedding beside a window"),
   finishedAttic: photo(
     "finished-attic",
     "Finished attic bedroom with a brick wall and a timber ceiling",
@@ -47,7 +47,7 @@ export const photos = {
   smallKitchenette: photo("small-kitchenette", "Small kitchenette with white cabinets"),
   kitchenetteBath: photo("kitchenette-bath", "Kitchenette beside a white-tiled bathroom"),
   brickShelves: photo("brick-shelves", "Brick wall with timber shelves"),
-  brickLiving: photo("brick-living", "Living room with exposed brick and tall windows", 1600, 1000),
+  brickLiving: photo("brick-living", "Sitting room with a stone fireplace, sofas and a timber ceiling", 1600, 1000),
   strippedChimney: photo(
     "stripped-chimney",
     "Stripped room with an exposed brick chimney and open ceiling joists",
@@ -57,7 +57,7 @@ export const photos = {
   plasterShell: photo("plaster-shell", "Unfinished rooms with bare plaster and a hanging bulb"),
   emptyRoom: photo("empty-room", "Empty room with a white-painted wall and exposed wiring"),
   paintedDoorway: photo("painted-doorway", "Doorway in a room being painted"),
-  stoneBeams: photo("stone-beams", "Unfinished room with stone walls and timber ceiling beams"),
+  stoneBeams: photo("stone-beams", "Stripped room with peeling plaster and a cracked ceiling"),
   bathPipes: photo("bath-pipes", "Bathroom basin with the waste pipes still exposed"),
   floorPlan: photo("floor-plan", "Floor plan drawing on a timber table"),
   planTools: photo("plan-tools", "Floor plan with a drill, screws and a spirit level"),
@@ -67,9 +67,4 @@ export const photos = {
   ladderRoom: photo("ladder-room", "Room being decorated, with a ladder and a timber floor"),
   brickStone: photo("brick-stone", "Close-up of red brick and pale stone"),
   brickRail: photo("brick-rail", "Brick wall beside a metal stair rail"),
-} as const;
-
-export const ivyCompare = {
-  before: photos.strippedChimney,
-  after: photos.finishedAttic,
 } as const;
