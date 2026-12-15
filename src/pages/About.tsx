@@ -1,53 +1,42 @@
-import { Link } from "react-router-dom";
-import PageHeader from "@/components/PageHeader";
-import CTABand from "@/components/CTABand";
+import { PageIntro } from "@/components/PageIntro";
+import { company } from "@/lib/company";
 import { usePageMeta } from "@/lib/usePageMeta";
 
 const About = () => {
   usePageMeta(
     "About | Oxygen Management Ltd",
-    "Oxygen Management Ltd works mainly on group-owned buildings. Outside projects are taken on only when they fit how we work.",
+    "Oxygen Management Ltd is a privately owned regional property development and construction business, incorporated in 2017.",
   );
 
   return (
     <>
-      <PageHeader
+      <PageIntro
         title="About"
-        lede="Developer-led work on buildings the group owns."
+        lede="A privately owned regional property development and construction business, incorporated in 2017."
       />
 
-      <section className="section-padding">
+      <section className="section-padding" aria-labelledby="company-heading">
         <div className="container-narrow">
-          <div className="max-w-3xl space-y-10">
-            <div>
-              <h2>Group-owned buildings</h2>
-              <p className="mt-4 leading-relaxed">
-                Oxygen Management works mainly on property the group already owns. The aim is to protect
-                the value of those buildings over the long term, not to finish a contract and move on.
-              </p>
-            </div>
-            <div>
-              <h2>Outside projects</h2>
-              <p className="mt-4 leading-relaxed">
-                Outside work is not taken on as a matter of course. We take a project when it fits how we
-                work. We do not take work simply to fill capacity.
-              </p>
-              <p className="mt-4">
-                <Link className="link" to="/services">
-                  See the two services
-                </Link>
-              </p>
-            </div>
+          <div className="max-w-3xl space-y-5 text-lg leading-relaxed">
+          <h2 id="company-heading" className="sr-only">
+            The company
+          </h2>
+          <p>
+            {company.legalName} carries out residential conversions, houses in multiple occupation and
+            shared living, and refurbishment. Company number {company.companyNumber}.
+          </p>
           </div>
         </div>
       </section>
 
-      <CTABand
-        title="Talk to us about a building"
-        text="We review enquiries within two business days."
-        href="/contact"
-        label="Contact"
-      />
+      <section className="border-t border-border" aria-labelledby="team-heading">
+        <div className="container-narrow section-padding">
+          <h2 id="team-heading">Team</h2>
+          <div className="mt-8 border border-dashed border-foreground/35 bg-secondary px-6 py-16 md:py-24">
+            <p>[to confirm: team]</p>
+          </div>
+        </div>
+      </section>
     </>
   );
 };

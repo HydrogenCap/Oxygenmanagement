@@ -1,11 +1,14 @@
 import { lazy } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 
 const Index = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
-const Services = lazy(() => import("./pages/Services"));
-const CaseStudies = lazy(() => import("./pages/CaseStudies"));
+const Developments = lazy(() => import("./pages/Developments"));
+const Development = lazy(() => import("./pages/Development"));
+const Expertise = lazy(() => import("./pages/Expertise"));
+const Investment = lazy(() => import("./pages/Investment"));
+const Construction = lazy(() => import("./pages/Construction"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -15,9 +18,14 @@ const App = () => (
       <Route element={<Layout />}>
         <Route path="/" element={<Index />} />
         <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/case-studies" element={<CaseStudies />} />
+        <Route path="/developments" element={<Developments />} />
+        <Route path="/developments/:slug" element={<Development />} />
+        <Route path="/expertise" element={<Expertise />} />
+        <Route path="/investment" element={<Investment />} />
+        <Route path="/construction" element={<Construction />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/services" element={<Navigate to="/expertise" replace />} />
+        <Route path="/case-studies" element={<Navigate to="/developments" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
