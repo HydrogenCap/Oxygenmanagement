@@ -1,89 +1,79 @@
 import { Link } from "react-router-dom";
-
-const footerColumns = [
-  {
-    title: "Services",
-    links: [
-      { label: "Development & Conversions", href: "/services" },
-      { label: "HMO & Residential", href: "/services" },
-      { label: "Re-Roofing & Solar", href: "/services" },
-      { label: "Commercial Solar", href: "/services" },
-      { label: "Window & Envelope", href: "/services" },
-      { label: "National Projects", href: "/services" },
-    ],
-  },
-  {
-    title: "Technology & Compliance",
-    links: [
-      { label: "Tenure IQ", href: "/technology" },
-      { label: "Site Safe Pro", href: "/technology" },
-      { label: "Compliance Framework", href: "/technology" },
-      { label: "Health & Safety", href: "/technology" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Contact", href: "/contact" },
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Use", href: "#" },
-    ],
-  },
-];
+import { company } from "@/lib/company";
 
 const Footer = () => {
   return (
     <footer className="bg-charcoal text-off-white">
-      <div className="container-narrow section-padding">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand column */}
-          <div className="space-y-4">
-            <span className="text-xl font-bold tracking-tight">OXYGEN</span>
-            <p className="text-sm text-off-white/60 leading-relaxed">
-              Oxygen Management Ltd
-              <br />
-              National construction and development.
-              <br />
-              Developer-led. Systems-driven.
+      <div className="container-narrow py-12 md:py-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-3 text-sm leading-relaxed lg:col-span-2">
+            <p className="text-base font-bold tracking-tight">{company.legalName}</p>
+            <p className="max-w-sm text-off-white/80">
+              Development and HMO conversions, mainly on group-owned buildings.
             </p>
-            <div className="pt-4 space-y-1 text-xs text-off-white/40">
-              <p>Company Registration: 00000000</p>
-              <p>VAT Registration: 000 0000 00</p>
-            </div>
+            <address className="not-italic text-off-white/80">
+              <span className="mb-1 block font-medium text-off-white">Registered office</span>
+              {company.addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+            <p className="text-off-white/80">
+              {company.registered}, company number {company.companyNumber}.
+            </p>
+            <p className="text-off-white/80">VAT no. {company.vatNumber}</p>
+            <p>
+              <a
+                className="text-off-white underline decoration-off-white/40 underline-offset-4 hover:decoration-off-white"
+                href={`mailto:${company.email}`}
+              >
+                {company.email}
+              </a>
+            </p>
           </div>
 
-          {/* Nav columns */}
-          {footerColumns.map((col) => (
-            <div key={col.title} className="space-y-4">
-              <h4 className="text-xs font-medium uppercase tracking-widest text-off-white/50">
-                {col.title}
-              </h4>
-              <ul className="space-y-2">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      to={link.href}
-                      className="text-sm text-off-white/70 hover:text-off-white transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <nav aria-label="Services" className="space-y-3">
+            <p className="text-xs font-medium uppercase tracking-widest text-off-white/70">Services</p>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link className="underline-offset-4 hover:underline" to="/services#development">
+                  Development & Conversions
+                </Link>
+              </li>
+              <li>
+                <Link className="underline-offset-4 hover:underline" to="/services#hmo">
+                  HMO & Residential
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Company" className="space-y-3">
+            <p className="text-xs font-medium uppercase tracking-widest text-off-white/70">Company</p>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link className="underline-offset-4 hover:underline" to="/about">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link className="underline-offset-4 hover:underline" to="/case-studies">
+                  Case studies
+                </Link>
+              </li>
+              <li>
+                <Link className="underline-offset-4 hover:underline" to="/contact">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-off-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-off-white/40">
-            © {new Date().getFullYear()} Oxygen Management Ltd. All rights reserved.
-          </p>
-          <p className="text-xs text-off-white/40">
-            oxygen.rocks
-          </p>
-        </div>
+        <p className="mt-12 border-t border-off-white/20 pt-6 text-sm text-off-white/70">
+          © {new Date().getFullYear()} {company.legalName}
+        </p>
       </div>
     </footer>
   );

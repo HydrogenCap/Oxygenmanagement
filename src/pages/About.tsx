@@ -1,65 +1,52 @@
-import HeroBlock from "@/components/HeroBlock";
-import MetricStrip from "@/components/MetricStrip";
+import { Link } from "react-router-dom";
+import PageHeader from "@/components/PageHeader";
 import CTABand from "@/components/CTABand";
-import { motion } from "framer-motion";
+import { usePageMeta } from "@/lib/usePageMeta";
 
 const About = () => {
+  usePageMeta(
+    "About | Oxygen Management Ltd",
+    "Oxygen Management Ltd works mainly on group-owned buildings. Outside projects are taken on only when they fit how we work.",
+  );
+
   return (
     <>
-      <HeroBlock
-        headline="Developer-led. Compliance-first. Nationally structured."
-        backgroundImage="/images/hero-construction.jpg"
+      <PageHeader
+        title="About"
+        lede="Developer-led work on buildings the group owns."
       />
 
-      <MetricStrip
-        metrics={[
-          { value: "300+", label: "Re-Roofs Completed" },
-          { value: "4000+", label: "Solar Panels Installed" },
-          { value: "600+", label: "m² Converted" },
-          { value: "6", label: "Service Verticals" },
-        ]}
-      />
-
-      <section className="section-padding bg-background">
-        <div className="container-narrow max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
+      <section className="section-padding">
+        <div className="container-narrow">
+          <div className="max-w-3xl space-y-10">
             <div>
-              <p className="caption mb-2">Group Asset Focus</p>
-              <p className="text-muted-foreground leading-relaxed">
-                Oxygen Management operates primarily across group-owned assets. This means every project
-                benefits from developer-led thinking — where protecting long-term asset value is the
-                governing priority, not short-term contract completion.
+              <h2>Group-owned buildings</h2>
+              <p className="mt-4 leading-relaxed">
+                Oxygen Management works mainly on property the group already owns. The aim is to protect
+                the value of those buildings over the long term, not to finish a contract and move on.
               </p>
             </div>
             <div>
-              <p className="caption mb-2">Selective External Projects</p>
-              <p className="text-muted-foreground leading-relaxed">
-                External project intake is qualified, not open. Oxygen selects projects where its
-                compliance infrastructure and delivery model create measurable value for the client —
-                not where it simply fills capacity.
+              <h2>Outside projects</h2>
+              <p className="mt-4 leading-relaxed">
+                Outside work is not taken on as a matter of course. We take a project when it fits how we
+                work. We do not take work simply to fill capacity.
+              </p>
+              <p className="mt-4">
+                <Link className="link" to="/services">
+                  See the two services
+                </Link>
               </p>
             </div>
-            <div>
-              <p className="caption mb-2">Systems-Led Delivery</p>
-              <p className="text-muted-foreground leading-relaxed">
-                Every project is governed by internal operational systems — Tenure IQ for compliance
-                and asset management, Site Safe Pro for construction delivery and safety governance.
-                The result is measurable, repeatable, and auditable.
-              </p>
-            </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <CTABand
-        headline="View Our Work"
-        primaryCta={{ label: "Contact the Team", href: "/contact" }}
-        secondaryCta={{ label: "View Case Studies", href: "/case-studies" }}
+        title="Talk to us about a building"
+        text="We review enquiries within two business days."
+        href="/contact"
+        label="Contact"
       />
     </>
   );
