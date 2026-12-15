@@ -1,9 +1,38 @@
-import { Suspense } from "react";
-import { Outlet } from "react-router-dom";
+import { Suspense, useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
+function scrollToHash(hash: string) {
+  const id = decodeURIComponent(hash.slice(1));
+  const target = document.getElementById(id);
+  if (!target) return false;
+  target.scrollIntoView();
+  return true;
+}
+
 const Layout = () => {
+  const { pathname, hash, key } = useLocation();
+
+  useEffect(() => {
+    if (hash && scrollToHash(hash)) return;
+
+    window.scrollTo(0, 0);
+    if (!hash) return;
+
+    let cancelled = false;
+    const started = performance.now();
+    const attempt = () => {
+      if (cancelled) return;
+      if (scrollToHash(hash) || performance.now() - started > 2000) return;
+      requestAnimationFrame(attempt);
+    };
+    requestAnimationFrame(attempt);
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname, hash, key]);
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
