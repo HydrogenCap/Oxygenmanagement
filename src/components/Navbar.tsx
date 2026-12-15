@@ -39,10 +39,15 @@ const Navbar = () => {
       <nav className="container-narrow flex h-16 items-center justify-between gap-4" aria-label="Primary">
         <Link
           to="/"
-          aria-label="Oxygen Management, home"
-          className="whitespace-nowrap text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-sm sm:tracking-[0.16em]"
+          className="inline-flex min-w-0 shrink items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          Oxygen Management
+          <img
+            src="/images/logo-lockup.png"
+            alt="Oxygen Management"
+            width={528}
+            height={80}
+            className="h-8 w-auto max-w-full sm:h-9 lg:h-11"
+          />
         </Link>
 
         <div className="hidden items-center gap-x-5 xl:gap-x-7 lg:flex">
