@@ -29,13 +29,14 @@ const Navbar = () => {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-card">
       <nav className="container-narrow flex h-16 items-center justify-between" aria-label="Primary">
-        <Link
-          to="/"
-          aria-label="Oxygen Management Ltd, home"
-          className="text-lg font-bold tracking-tight text-foreground"
-        >
-          Oxygen
-          <span className="hidden font-medium text-muted-foreground sm:inline"> Management</span>
+        <Link to="/" className="inline-flex shrink-0 items-center">
+          <img
+            src="/images/logo-lockup.png"
+            alt="Oxygen Management"
+            width={528}
+            height={80}
+            className="h-9 w-auto sm:h-10"
+          />
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
