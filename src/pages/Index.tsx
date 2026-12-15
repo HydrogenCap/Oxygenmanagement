@@ -8,7 +8,7 @@ import { usePageMeta } from "@/lib/usePageMeta";
 const Index = () => {
   usePageMeta(
     "Oxygen Management Ltd",
-    "Oxygen Management Ltd is a privately owned regional property development and construction business. Residential conversions, HMOs and shared living, and refurbishment.",
+    "Oxygen Management Ltd is a privately owned regional property development and construction business, and the operations and build partner for the property portfolio of Hydrogen Capital.",
   );
 
   return (
@@ -21,8 +21,11 @@ const Index = () => {
           </h1>
           <p className="mt-6 text-xl leading-snug md:text-2xl">Property Development & Construction</p>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed">
-            Oxygen Management Ltd is a privately owned regional property development and construction business.
-            The work covers residential conversions, HMOs and shared living, and refurbishment.
+            Oxygen Management Ltd is a privately owned regional property development and construction
+            business. Oxygen Management is the operations and build partner for the property portfolio of
+            Hydrogen Capital, a property investment company. The work covers residential conversions, HMOs
+            and shared living, and refurbishment. The approach is to restore heritage and overlooked
+            buildings and hold them long-term.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="w-full sm:w-auto">

@@ -1,24 +1,26 @@
 import { Link } from "react-router-dom";
-import { PageIntro } from "@/components/PageIntro";
 import { company } from "@/lib/company";
 import { usePageMeta } from "@/lib/usePageMeta";
 
 const Construction = () => {
   usePageMeta(
     "Construction | Oxygen Management Ltd",
-    "Construction is delivered in house, covering structural works, fit-outs and full refurbishments.",
+    "Oxygen Management is the operations and build partner for the property portfolio of Hydrogen Capital. Construction is delivered in house.",
   );
 
   return (
-    <>
-      <PageIntro
-        title="Construction"
-        lede="Construction is delivered in house. It covers structural works, fit-outs and full refurbishments."
-      />
-
-      <section className="section-padding">
-        <div className="container-narrow">
-          <div className="max-w-3xl space-y-6 text-lg leading-relaxed">
+    <article className="container-narrow py-12 md:py-16">
+      <div className="max-w-xl">
+        <h1>Construction</h1>
+        <div className="mt-6 space-y-5 text-lg leading-relaxed">
+          <p>
+            Oxygen Management is the operations and build partner for the property portfolio of Hydrogen
+            Capital, a property investment company.
+          </p>
+          <p>
+            Construction is delivered in house. It covers structural works, fit-outs and full
+            refurbishments.
+          </p>
           <p>
             On{" "}
             <Link className="link" to="/developments/ivy-house">
@@ -37,10 +39,9 @@ const Construction = () => {
             </Link>
             .
           </p>
-          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </article>
   );
 };
 

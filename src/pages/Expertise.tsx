@@ -22,6 +22,14 @@ const Expertise = () => {
           <div className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed">
             <p>{hmoCoverage}</p>
             <p>
+              <Link className="link" to="/developments/knowl-house">
+                Knowl House
+              </Link>
+              ,{" "}
+              <Link className="link" to="/developments/aldrich-road">
+                Aldrich Road
+              </Link>
+              ,{" "}
               <Link className="link" to="/developments/banbury">
                 Banbury
               </Link>
@@ -36,6 +44,14 @@ const Expertise = () => {
               are HMO conversions.
             </p>
           </div>
+        </article>
+
+        <article id="social-housing" className="scroll-mt-24 py-14 md:py-20">
+          <h2>Social housing</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+            Some of the homes are run as social housing under direct council partnerships, held to the
+            same standards of conversion, maintenance and management as every other property.
+          </p>
         </article>
 
         <article id="conversions" className="scroll-mt-24 py-14 md:py-20">

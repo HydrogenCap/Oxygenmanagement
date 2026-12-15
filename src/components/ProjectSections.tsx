@@ -3,20 +3,18 @@ import { projectSections } from "@/lib/projectSections";
 
 export function ProjectSections({ name }: { name: string }) {
   return (
-    <div className="space-y-16 md:space-y-20">
-      {projectSections.map((section) => (
-        <section
-          key={section.id}
-          id={section.id}
-          aria-labelledby={`${section.id}-heading`}
-          className="scroll-mt-24"
-        >
-          <h2 id={`${section.id}-heading`}>{section.title}</h2>
-          <div className="mt-6">
-            <ImagePlaceholder label={`${name}, ${section.suffix}`} ratio="wide" />
-          </div>
-        </section>
-      ))}
-    </div>
+    <section aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Photographs</h2>
+      <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projectSections.map((section) => (
+          <li key={section.id} id={section.id} className="scroll-mt-24">
+            <figure>
+              <ImagePlaceholder label={`${name}, ${section.suffix}`} ratio="card" />
+              <figcaption className="mt-2 text-sm font-medium">{section.title}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

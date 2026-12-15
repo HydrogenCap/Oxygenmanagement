@@ -3,7 +3,6 @@ import { BeforeAfter } from "@/components/BeforeAfter";
 import { GapNote } from "@/components/GapNote";
 import { ProjectSections } from "@/components/ProjectSections";
 import { getDevelopment } from "@/lib/developments";
-import { projectSectionLinks } from "@/lib/projectSections";
 import { usePageMeta } from "@/lib/usePageMeta";
 import NotFound from "./NotFound";
 
@@ -18,10 +17,6 @@ const Development = () => {
 
   if (!project) return <NotFound />;
 
-  const pageLinks = project.compare
-    ? [{ href: "#comparison", label: "Before and after" }, ...projectSectionLinks]
-    : projectSectionLinks;
-
   return (
     <article>
       <header className="border-b border-border">
@@ -32,11 +27,20 @@ const Development = () => {
             <p className="mt-4 text-lg">{project.location}</p>
           ) : null}
           <p className="mt-6 max-w-2xl text-lg leading-relaxed">{project.summary}</p>
-          <div className="mt-8 max-w-2xl space-y-3">
-            {project.gaps.map((gap) => (
-              <GapNote key={gap}>{gap}</GapNote>
-            ))}
-          </div>
+          {project.confirmFields ? (
+            <div className="mt-8 max-w-2xl space-y-3">
+              {project.confirmFields.map((field) => (
+                <GapNote key={field}>{`${field} [to confirm]`}</GapNote>
+              ))}
+            </div>
+          ) : null}
+          {project.gaps.length > 0 ? (
+            <div className="mt-8 max-w-2xl space-y-3">
+              {project.gaps.map((gap) => (
+                <GapNote key={gap}>{gap}</GapNote>
+              ))}
+            </div>
+          ) : null}
           <p className="mt-8">
             <Link className="link" to="/developments">
               All developments
@@ -45,29 +49,17 @@ const Development = () => {
         </div>
       </header>
 
-      <div className="container-narrow section-padding">
-        <nav aria-label="On this page">
-          <ul className="flex flex-wrap gap-x-6 gap-y-3">
-            {pageLinks.map((link) => (
-              <li key={link.href}>
-                <a className="link" href={link.href}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
+      <div className="container-narrow py-12 md:py-16">
         {project.compare ? (
-          <section id="comparison" aria-labelledby="comparison-heading" className="scroll-mt-24 pt-16 md:pt-20">
+          <section id="comparison" aria-labelledby="comparison-heading" className="scroll-mt-24">
             <h2 id="comparison-heading">Before and after</h2>
-            <div className="mt-6">
+            <div className="mt-6 max-w-4xl">
               <BeforeAfter beforeLabel={`${project.name}, before`} afterLabel={`${project.name}, after`} />
             </div>
           </section>
         ) : null}
 
-        <div className="pt-16 md:pt-20">
+        <div className={project.compare ? "mt-12 md:mt-16" : undefined}>
           <ProjectSections name={project.name} />
         </div>
       </div>

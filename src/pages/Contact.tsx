@@ -14,7 +14,7 @@ const Contact = () => {
     <>
       <PageIntro
         title="Contact"
-        lede="Enquiries from landowners, agents, investors and partners. Enquiries are reviewed within two business days."
+        lede="Enquiries from landowners, agents, investors and partners."
       />
 
       <section className="section-padding">

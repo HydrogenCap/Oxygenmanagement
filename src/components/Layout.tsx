@@ -42,7 +42,7 @@ const Layout = () => {
         Skip to content
       </a>
       <Navbar />
-      <main id="content" className="flex-1 pt-16">
+      <main id="content" className="flex-1">
         <Suspense
           fallback={
             <div className="container-narrow py-24 text-muted-foreground" role="status">

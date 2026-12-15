@@ -8,6 +8,7 @@ export type Project = {
   kind: string;
   summary: string;
   gaps: readonly string[];
+  confirmFields?: readonly string[];
   imageLabel: string;
   compare: boolean;
 };
@@ -56,6 +57,31 @@ export const developments: readonly Project[] = [
     summary: "Croydon is an HMO conversion.",
     gaps: ["[to confirm: project status]", "[to confirm: address and scope]"],
     imageLabel: "Croydon, exterior",
+    compare: false,
+  },
+  {
+    slug: "knowl-house",
+    name: "Knowl House",
+    location: "Abingdon, Oxfordshire",
+    group: "hmo",
+    kind: "Grade II* listed HMO conversion",
+    summary:
+      "Knowl House is a Grade II* listed detached building in Abingdon, Oxfordshire, converted to an HMO.",
+    gaps: [],
+    confirmFields: ["Status", "Scope", "Room count"],
+    imageLabel: "Knowl House, exterior",
+    compare: false,
+  },
+  {
+    slug: "aldrich-road",
+    name: "Aldrich Road",
+    location: "Oxford",
+    group: "hmo",
+    kind: "Semi-detached HMO conversion",
+    summary: "Aldrich Road is a semi-detached house in Oxford, converted to an HMO.",
+    gaps: [],
+    confirmFields: ["Status", "Scope", "Room count"],
+    imageLabel: "Aldrich Road, exterior",
     compare: false,
   },
 ];

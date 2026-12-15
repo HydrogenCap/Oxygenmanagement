@@ -35,7 +35,7 @@ const Navbar = () => {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       <nav className="container-narrow flex h-16 items-center justify-between gap-4" aria-label="Primary">
         <Link
           to="/"

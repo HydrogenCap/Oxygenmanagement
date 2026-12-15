@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { PageIntro } from "@/components/PageIntro";
 import { company } from "@/lib/company";
 import { usePageMeta } from "@/lib/usePageMeta";
 
@@ -10,12 +9,11 @@ const Investment = () => {
   );
 
   return (
-    <>
-      <PageIntro title="Investment" lede="Oxygen Management works with investors, lenders and development partners." />
-
-      <section className="section-padding">
-        <div className="container-narrow">
-          <div className="max-w-3xl space-y-6 text-lg leading-relaxed">
+    <article className="container-narrow py-12 md:py-16">
+      <div className="max-w-xl">
+        <h1>Investment</h1>
+        <div className="mt-6 space-y-5 text-lg leading-relaxed">
+          <p>Oxygen Management works with investors, lenders and development partners.</p>
           <p>
             The work is property development and construction: residential conversions, HMOs and shared
             living, and refurbishment.
@@ -31,10 +29,9 @@ const Investment = () => {
             </Link>
             .
           </p>
-          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </article>
   );
 };
 
