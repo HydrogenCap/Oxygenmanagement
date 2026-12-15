@@ -4,21 +4,21 @@
 
 @layer base {
   :root {
-    --background: 0 0% 96.1%;
-    --foreground: 0 0% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
-    --primary: 204 70% 38%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 40 10% 95.3%;
-    --secondary-foreground: 0 0% 10%;
-    --muted: 40 6% 86.3%;
-    --muted-foreground: 0 0% 32%;
-    --border: 40 6% 80%;
-    --input: 40 6% 80%;
-    --ring: 204 70% 38%;
-    --charcoal: 0 0% 10%;
-    --off-white: 40 10% 95.3%;
+    --background: 36 33% 96%;
+    --foreground: 220 10% 14%;
+    --card: 36 40% 99%;
+    --card-foreground: 220 10% 14%;
+    --primary: 215 48% 20%;
+    --primary-foreground: 36 33% 97%;
+    --secondary: 36 22% 92%;
+    --secondary-foreground: 220 10% 14%;
+    --muted: 36 15% 90%;
+    --muted-foreground: 220 6% 32%;
+    --border: 36 12% 82%;
+    --input: 36 12% 82%;
+    --ring: 215 48% 20%;
+    --charcoal: 220 10% 12%;
+    --off-white: 36 33% 96%;
   }
 
   * {
@@ -36,11 +36,11 @@
   h1,
   h2,
   h3 {
-    @apply text-balance font-semibold tracking-tight text-foreground;
+    @apply text-balance font-medium tracking-tight text-foreground;
   }
 
   h1 {
-    @apply text-4xl font-bold leading-tight md:text-5xl;
+    @apply text-4xl leading-[1.1] md:text-5xl;
   }
 
   h2 {
@@ -50,18 +50,42 @@
   h3 {
     @apply text-xl leading-snug;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 @layer components {
   .section-padding {
-    @apply py-14 md:py-20;
+    @apply py-16 md:py-24;
   }
 
   .container-narrow {
     @apply mx-auto w-full max-w-7xl px-6;
   }
 
+  .wordmark {
+    @apply max-w-full whitespace-nowrap text-[clamp(1.15rem,4.2vw,3.5rem)] font-medium uppercase leading-none tracking-[0.14em];
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.16em] text-primary;
+  }
+
   .link {
-    @apply inline-flex font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
+    @apply font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
+  }
+
+  .footer-link {
+    @apply underline decoration-off-white/40 underline-offset-4 hover:decoration-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-off-white;
+  }
+
+  .compare-range {
+    accent-color: hsl(var(--primary));
+    width: 100%;
+    height: 2.75rem;
   }
 }

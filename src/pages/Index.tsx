@@ -1,85 +1,60 @@
 import { Link } from "react-router-dom";
-import PageHeader from "@/components/PageHeader";
-import CTABand from "@/components/CTABand";
+import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+import { ProjectCard } from "@/components/ProjectCard";
+import { Button } from "@/components/ui/button";
+import { developments } from "@/lib/developments";
 import { usePageMeta } from "@/lib/usePageMeta";
-
-const services = [
-  {
-    title: "Development & Conversions",
-    href: "/services#development",
-    text: "From the condition a building was bought in to a standard where it can be used. Single-site conversions of more than 600m² have been delivered.",
-  },
-  {
-    title: "HMO & Residential",
-    href: "/services#hmo",
-    text: "HMO and residential conversions. Current HMOs across Oxfordshire, Gloucestershire, Shropshire, Somerset, Herefordshire, Northamptonshire and Croydon.",
-  },
-];
 
 const Index = () => {
   usePageMeta(
     "Oxygen Management Ltd",
-    "Oxygen Management Ltd develops and converts buildings. Services are Development & Conversions, and HMO & Residential, mainly on group-owned property.",
+    "Oxygen Management Ltd is a privately owned regional property development and construction business, and the operations and build partner for the property portfolio of Hydrogen Capital.",
   );
 
   return (
     <>
-      <PageHeader
-        title="Development and HMO conversions."
-        lede="Oxygen Management Ltd works mainly on buildings the group owns. Outside projects are taken on only when they fit."
-      />
+      <section aria-labelledby="home-title">
+        <ImagePlaceholder label="Development, exterior" ratio="hero" />
+        <div className="container-narrow py-12 md:py-20">
+          <h1 id="home-title" className="wordmark">
+            Oxygen Management
+          </h1>
+          <p className="mt-6 text-xl leading-snug md:text-2xl">Property Development & Construction</p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed">
+            Oxygen Management Ltd is a privately owned regional property development and construction
+            business. Oxygen Management is the operations and build partner for the property portfolio of
+            Hydrogen Capital, a property investment company. The work covers residential conversions, HMOs
+            and shared living, and refurbishment. The approach is to restore heritage and overlooked
+            buildings and hold them long-term.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg" className="w-full sm:w-auto">
+              <Link to="/developments">Explore our developments</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+              <Link to="/contact">Work with us</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
 
-      <section className="section-padding" aria-labelledby="services-heading">
-        <div className="container-narrow">
-          <h2 id="services-heading">Services</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {services.map((service) => (
-              <Link
-                key={service.href}
-                to={service.href}
-                className="block border border-border bg-card p-6 transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:p-8"
-              >
-                <h3>{service.title}</h3>
-                <p className="mt-3 leading-relaxed">{service.text}</p>
-                <p className="link mt-6">Read more</p>
-              </Link>
+      <section className="border-t border-border" aria-labelledby="featured-heading">
+        <div className="container-narrow section-padding">
+          <h2 id="featured-heading">Featured developments</h2>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            {developments.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                href={`/developments/${project.slug}`}
+                name={project.name}
+                location={project.location}
+                kind={project.kind}
+                imageLabel={project.imageLabel}
+              />
             ))}
           </div>
         </div>
       </section>
-
-      <section className="border-y border-border bg-card" aria-labelledby="work-heading">
-        <div className="container-narrow section-padding">
-          <div className="grid items-center gap-8 lg:grid-cols-2">
-            <div>
-              <h2 id="work-heading">A conversion we have delivered</h2>
-              <p className="mt-4 max-w-xl leading-relaxed">
-                A care home in Somerset, converted to residential use. 17 bedrooms, 18 bathrooms and 5
-                kitchens, across more than 600m².
-              </p>
-              <Link className="link mt-6" to="/case-studies">
-                Read the case study
-              </Link>
-            </div>
-            <img
-              src="/images/conversion-interior.jpg"
-              alt="Bathroom part-way through a conversion, with a bath, toilet and basin fitted and the timber stud walls still open."
-              width={1024}
-              height={1024}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/3] w-full object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Talk to us about a building"
-        text="We review enquiries within two business days."
-        href="/contact"
-        label="Contact"
-      />
     </>
   );
 };
