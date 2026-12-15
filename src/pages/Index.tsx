@@ -12,7 +12,7 @@ const services = [
   {
     title: "HMO & Residential",
     href: "/services#hmo",
-    text: "HMO and residential conversions. A national HMO programme is active.",
+    text: "HMO and residential conversions. Current HMOs across Oxfordshire, Gloucestershire, Shropshire, Somerset, Herefordshire, Northamptonshire and Croydon.",
   },
 ];
 

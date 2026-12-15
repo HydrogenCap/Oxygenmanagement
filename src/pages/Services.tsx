@@ -43,7 +43,10 @@ const Services = () => {
               <p>
                 We convert property to houses in multiple occupation, and to residential use.
               </p>
-              <p>A national HMO programme is active.</p>
+              <p>
+                Current HMOs across Oxfordshire, Gloucestershire, Shropshire, Somerset,
+                Herefordshire, Northamptonshire and Croydon.
+              </p>
             </div>
           </article>
         </div>
