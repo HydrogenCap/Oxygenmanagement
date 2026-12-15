@@ -1,139 +1,84 @@
-import { Building2, Sun, Home, Wrench } from "lucide-react";
-import HeroBlock from "@/components/HeroBlock";
-import MetricStrip from "@/components/MetricStrip";
-import ServiceCard from "@/components/ServiceCard";
+import { Link } from "react-router-dom";
+import PageHeader from "@/components/PageHeader";
 import CTABand from "@/components/CTABand";
-import { motion } from "framer-motion";
-
-const metrics = [
-  { value: "300+", label: "Residential Re-Roofs Completed" },
-  { value: "4000+", label: "Solar Panels Installed" },
-  { value: "500", label: "Panel Commercial Installation" },
-  { value: "600+", label: "m² Care Home Conversion" },
-  { value: "6", label: "Active Service Verticals" },
-];
+import { usePageMeta } from "@/lib/usePageMeta";
 
 const services = [
   {
     title: "Development & Conversions",
-    description: "Asset transformation at scale, from acquisition condition to operational standard.",
-    href: "/services",
-    icon: <Building2 size={24} />,
+    href: "/services#development",
+    text: "From the condition a building was bought in to a standard where it can be used. Single-site conversions of more than 600m² have been delivered.",
   },
   {
-    title: "HMO & Residential Conversion",
-    description: "HMO conversion delivered with compliance architecture, not just construction.",
-    href: "/services",
-    icon: <Home size={24} />,
-  },
-  {
-    title: "Re-Roofing & Solar",
-    description: "Programme-scale roofing delivery with renewable integration capability.",
-    href: "/services",
-    icon: <Sun size={24} />,
-  },
-  {
-    title: "Commercial Solar Installations",
-    description: "Commercial-scale solar delivered under structured project governance.",
-    href: "/services",
-    icon: <Sun size={24} />,
-  },
-  {
-    title: "Window & Building Envelope",
-    description: "Envelope performance delivered at programme scale.",
-    href: "/services",
-    icon: <Wrench size={24} />,
-  },
-  {
-    title: "National Construction Projects",
-    description: "Selective external project intake governed to the same standard as group delivery.",
-    href: "/services",
-    icon: <Building2 size={24} />,
+    title: "HMO & Residential",
+    href: "/services#hmo",
+    text: "HMO and residential conversions. Current HMOs across Oxfordshire, Gloucestershire, Shropshire, Somerset, Herefordshire, Northamptonshire and Croydon.",
   },
 ];
 
 const Index = () => {
+  usePageMeta(
+    "Oxygen Management Ltd",
+    "Oxygen Management Ltd develops and converts buildings. Services are Development & Conversions, and HMO & Residential, mainly on group-owned property.",
+  );
+
   return (
     <>
-      <HeroBlock
-        headline="Built to Operate. Structured to Scale."
-        subheadline="National construction and development. Developer-led. Systems-driven."
-        primaryCta={{ label: "Explore Our Services", href: "/services" }}
-        secondaryCta={{ label: "View Case Studies", href: "/case-studies" }}
-        backgroundImage="/images/hero-construction.jpg"
+      <PageHeader
+        title="Development and HMO conversions."
+        lede="Oxygen Management Ltd works mainly on buildings the group owns. Outside projects are taken on only when they fit."
       />
 
-      <MetricStrip metrics={metrics} />
-
-      {/* Capability Breakdown */}
-      <section className="section-padding bg-background">
+      <section className="section-padding" aria-labelledby="services-heading">
         <div className="container-narrow">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <p className="caption">Capabilities</p>
-            <h2 className="mt-2">Six Verticals. One Operating Standard.</h2>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
-            {services.map((s) => (
-              <ServiceCard key={s.title} {...s} />
+          <h2 id="services-heading">Services</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {services.map((service) => (
+              <Link
+                key={service.href}
+                to={service.href}
+                className="block border border-border bg-card p-6 transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:p-8"
+              >
+                <h3>{service.title}</h3>
+                <p className="mt-3 leading-relaxed">{service.text}</p>
+                <p className="link mt-6">Read more</p>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Systems & Compliance */}
-      <section className="section-padding bg-secondary">
-        <div className="container-narrow">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="space-y-4"
-            >
-              <p className="caption">Internal Systems</p>
-              <h3>Tenure IQ</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Portfolio and compliance management infrastructure that tracks obligations,
-                documents, and asset lifecycle data across the national portfolio — removing
-                the risk of certificate expiry, regulatory breaches, and liability exposure.
+      <section className="border-y border-border bg-card" aria-labelledby="work-heading">
+        <div className="container-narrow section-padding">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
+            <div>
+              <h2 id="work-heading">A conversion we have delivered</h2>
+              <p className="mt-4 max-w-xl leading-relaxed">
+                A care home in Somerset, converted to residential use. 17 bedrooms, 18 bathrooms and 5
+                kitchens, across more than 600m².
               </p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="space-y-4"
-            >
-              <p className="caption">Site Governance</p>
-              <h3>Site Safe Pro</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Construction site compliance and delivery tracking infrastructure that
-                enforces method statements, risk assessments, and inspection schedules
-                across all active sites simultaneously.
-              </p>
-            </motion.div>
+              <Link className="link mt-6" to="/case-studies">
+                Read the case study
+              </Link>
+            </div>
+            <img
+              src="/images/conversion-interior.jpg"
+              alt="Bathroom part-way through a conversion, with a bath, toilet and basin fitted and the timber stud walls still open."
+              width={1024}
+              height={1024}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover"
+            />
           </div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="mt-12 pt-8 border-t border-border text-center text-sm text-muted-foreground"
-          >
-            All services delivered under Site Safe Pro compliance protocols and tracked through Tenure IQ.
-          </motion.p>
         </div>
       </section>
 
       <CTABand
-        headline="Start a Conversation"
-        description="Whether you're a developer, asset owner, or institutional partner — we deliver to one standard."
-        primaryCta={{ label: "Partner Enquiry", href: "/contact" }}
-        secondaryCta={{ label: "Project Enquiry", href: "/contact" }}
+        title="Talk to us about a building"
+        text="We review enquiries within two business days."
+        href="/contact"
+        label="Contact"
       />
     </>
   );

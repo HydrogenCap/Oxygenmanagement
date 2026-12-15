@@ -1,110 +1,91 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Technology", href: "/technology" },
+  { label: "Case studies", href: "/case-studies" },
   { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    setMobileOpen(false);
+    setOpen(false);
   }, [location]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-card/95 backdrop-blur-md border-b border-border shadow-sm"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="container-narrow flex items-center justify-between h-16 md:h-20">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="text-xl font-bold tracking-tight text-foreground">
-            OXYGEN
-          </span>
-          <span className="hidden sm:inline text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Management
-          </span>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-card">
+      <nav className="container-narrow flex h-16 items-center justify-between" aria-label="Primary">
+        <Link to="/" className="inline-flex shrink-0 items-center">
+          <img
+            src="/images/logo-lockup.png"
+            alt="Oxygen Management"
+            width={528}
+            height={80}
+            className="h-9 w-auto sm:h-10"
+          />
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                location.pathname === link.href
-                  ? "text-primary"
-                  : "text-muted-foreground"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Button size="sm" asChild>
-            <Link to="/contact">Enquire</Link>
-          </Button>
+        <div className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => {
+            const active = location.pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                to={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring ${
+                  active ? "text-primary" : "text-foreground hover:text-primary"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Mobile toggle */}
         <button
-          className="md:hidden p-2 text-foreground"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center text-foreground md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((value) => !value)}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          {open ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
         </button>
       </nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-card border-b border-border overflow-hidden"
-          >
-            <div className="container-narrow py-6 flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  to={link.href}
-                  className={`text-base font-medium py-2 transition-colors ${
-                    location.pathname === link.href
-                      ? "text-primary"
-                      : "text-muted-foreground"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Button className="mt-2 w-full" asChild>
-                <Link to="/contact">Submit a Project Enquiry</Link>
-              </Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div id="mobile-nav" hidden={!open} className="border-t border-border bg-card md:hidden">
+        <div className="container-narrow flex flex-col py-2">
+          {navLinks.map((link) => {
+            const active = location.pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                to={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`py-3 text-base font-medium ${active ? "text-primary" : "text-foreground"}`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
     </header>
   );
 };

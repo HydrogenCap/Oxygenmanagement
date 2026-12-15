@@ -1,38 +1,25 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
 
-interface CTABandProps {
-  headline: string;
-  primaryCta: { label: string; href: string };
-  secondaryCta?: { label: string; href: string };
-  description?: string;
-}
+type CTABandProps = {
+  title: string;
+  text?: string;
+  href: string;
+  label: string;
+};
 
-const CTABand = ({ headline, primaryCta, secondaryCta, description }: CTABandProps) => {
+const CTABand = ({ title, text, href, label }: CTABandProps) => {
   return (
-    <section className="bg-charcoal">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="container-narrow section-padding text-center"
-      >
-        <h2 className="text-off-white">{headline}</h2>
-        {description && (
-          <p className="mt-4 text-off-white/60 max-w-xl mx-auto">{description}</p>
-        )}
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Button variant="hero" size="xl" asChild>
-            <Link to={primaryCta.href}>{primaryCta.label}</Link>
+    <section className="bg-secondary">
+      <div className="container-narrow section-padding">
+        <h2 className="max-w-2xl text-balance">{title}</h2>
+        {text ? <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{text}</p> : null}
+        <div className="mt-8">
+          <Button asChild size="lg">
+            <Link to={href}>{label}</Link>
           </Button>
-          {secondaryCta && (
-            <Button variant="hero-outline" size="xl" asChild>
-              <Link to={secondaryCta.href}>{secondaryCta.label}</Link>
-            </Button>
-          )}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

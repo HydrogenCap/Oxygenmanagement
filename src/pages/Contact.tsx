@@ -1,160 +1,145 @@
-import HeroBlock from "@/components/HeroBlock";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { Mail, Phone, MapPin } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
+import { company } from "@/lib/company";
+import { usePageMeta } from "@/lib/usePageMeta";
+
+const fieldClass =
+  "mt-2 w-full border border-border bg-card px-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 const Contact = () => {
   const [enquiryType, setEnquiryType] = useState<"partner" | "commercial">("partner");
 
+  usePageMeta(
+    "Contact | Oxygen Management Ltd",
+    "Contact Oxygen Management Ltd. Registered office in Witney, Oxfordshire. Enquiries are reviewed within two business days.",
+  );
+
   return (
     <>
-      <HeroBlock
-        headline="Structured Enquiry. Direct Response."
-        subheadline="All enquiries reviewed within two business days."
+      <PageHeader
+        title="Contact"
+        lede="We review enquiries within two business days."
       />
 
-      <section className="section-padding bg-background">
-        <div className="container-narrow">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-24">
-            {/* Form */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-3"
+      <section className="section-padding">
+        <div className="container-narrow grid gap-12 lg:grid-cols-5 lg:gap-16">
+          <div className="order-2 lg:order-1 lg:col-span-3">
+            <h2>Enquiry</h2>
+            <form
+              className="mt-6 space-y-6"
+              onSubmit={(event) => {
+                // Does not send the enquiry anywhere. Left as it was.
+                event.preventDefault();
+              }}
             >
-              {/* Type selector */}
-              <div className="flex gap-2 mb-8">
-                <button
-                  onClick={() => setEnquiryType("partner")}
-                  className={`px-4 py-2 text-sm font-medium border transition-colors ${
-                    enquiryType === "partner"
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border text-muted-foreground hover:border-primary"
-                  }`}
-                >
-                  Partner / Developer
-                </button>
-                <button
-                  onClick={() => setEnquiryType("commercial")}
-                  className={`px-4 py-2 text-sm font-medium border transition-colors ${
-                    enquiryType === "commercial"
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border text-muted-foreground hover:border-primary"
-                  }`}
-                >
-                  Commercial Project
-                </button>
-              </div>
-
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-                {enquiryType === "partner" && (
-                  <div>
-                    <label className="caption block mb-2">Organisation Name</label>
-                    <input
-                      type="text"
-                      className="w-full h-12 px-4 border border-border bg-card text-foreground focus:outline-none focus:border-primary transition-colors"
-                    />
-                  </div>
-                )}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="caption block mb-2">Name</label>
-                    <input
-                      type="text"
-                      className="w-full h-12 px-4 border border-border bg-card text-foreground focus:outline-none focus:border-primary transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="caption block mb-2">Email</label>
-                    <input
-                      type="email"
-                      className="w-full h-12 px-4 border border-border bg-card text-foreground focus:outline-none focus:border-primary transition-colors"
-                    />
-                  </div>
+              <fieldset>
+                <legend className="text-sm font-medium">Enquiry type</legend>
+                <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    aria-pressed={enquiryType === "partner"}
+                    onClick={() => setEnquiryType("partner")}
+                    className={`min-h-11 w-full px-4 text-sm font-medium border sm:w-auto ${
+                      enquiryType === "partner"
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-card text-foreground"
+                    }`}
+                  >
+                    Partner / Developer
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={enquiryType === "commercial"}
+                    onClick={() => setEnquiryType("commercial")}
+                    className={`min-h-11 w-full px-4 text-sm font-medium border sm:w-auto ${
+                      enquiryType === "commercial"
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-card text-foreground"
+                    }`}
+                  >
+                    Commercial Project
+                  </button>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="caption block mb-2">Project Type</label>
-                    <select className="w-full h-12 px-4 border border-border bg-card text-foreground focus:outline-none focus:border-primary transition-colors">
-                      <option>Development & Conversion</option>
-                      <option>HMO Conversion</option>
-                      <option>Re-Roofing & Solar</option>
-                      <option>Commercial Solar</option>
-                      <option>Window & Envelope</option>
-                      <option>National Construction</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="caption block mb-2">Location</label>
-                    <input
-                      type="text"
-                      className="w-full h-12 px-4 border border-border bg-card text-foreground focus:outline-none focus:border-primary transition-colors"
-                    />
-                  </div>
+              </fieldset>
+
+              {enquiryType === "partner" ? (
+                <div>
+                  <label htmlFor="organisation" className="block text-sm font-medium">
+                    Organisation name
+                  </label>
+                  <input id="organisation" name="organisation" type="text" autoComplete="organization" className={`${fieldClass} h-12`} />
+                </div>
+              ) : null}
+
+              <div className="grid gap-6 md:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium">
+                    Name
+                  </label>
+                  <input id="name" name="name" type="text" autoComplete="name" className={`${fieldClass} h-12`} />
                 </div>
                 <div>
-                  <label className="caption block mb-2">Scope Description</label>
-                  <textarea
-                    rows={5}
-                    className="w-full px-4 py-3 border border-border bg-card text-foreground focus:outline-none focus:border-primary transition-colors resize-none"
-                  />
+                  <label htmlFor="email" className="block text-sm font-medium">
+                    Email
+                  </label>
+                  <input id="email" name="email" type="email" autoComplete="email" className={`${fieldClass} h-12`} />
                 </div>
-                <Button size="xl" className="w-full md:w-auto">
-                  Submit Enquiry
-                </Button>
-              </form>
-            </motion.div>
+              </div>
 
-            {/* Contact details */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="lg:col-span-2 space-y-8"
-            >
+              <div className="grid gap-6 md:grid-cols-2">
+                <div>
+                  <label htmlFor="project-type" className="block text-sm font-medium">
+                    Project type
+                  </label>
+                  <select id="project-type" name="project-type" className={`${fieldClass} h-12`}>
+                    <option>Development & Conversions</option>
+                    <option>HMO & Residential</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="location" className="block text-sm font-medium">
+                    Location
+                  </label>
+                  <input id="location" name="location" type="text" autoComplete="off" className={`${fieldClass} h-12`} />
+                </div>
+              </div>
+
               <div>
-                <p className="caption mb-4">Contact Details</p>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <Mail size={16} className="text-primary mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-sm font-medium">Email</p>
-                      <p className="text-sm text-muted-foreground">office@oxygen.rocks</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Phone size={16} className="text-primary mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-sm font-medium">Phone</p>
-                      <p className="text-sm text-muted-foreground">+44 (0) 000 000 0000</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <MapPin size={16} className="text-primary mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-sm font-medium">Registered Address</p>
-                      <p className="text-sm text-muted-foreground">
-                        Oxygen Management Ltd
-                        <br />
-                        United Kingdom
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <label htmlFor="scope" className="block text-sm font-medium">
+                  Scope
+                </label>
+                <textarea id="scope" name="scope" rows={5} className={`${fieldClass} py-3`} />
               </div>
 
-              <div className="p-6 border border-border bg-secondary">
-                <p className="caption mb-2">Response Commitment</p>
-                <p className="text-sm text-muted-foreground">
-                  All enquiries reviewed within two business days. Project-specific responses
-                  include scope assessment and next steps.
-                </p>
-              </div>
-            </motion.div>
+              <Button type="submit" size="lg">
+                Submit enquiry
+              </Button>
+            </form>
           </div>
+
+          <aside className="order-1 lg:order-2 lg:col-span-2">
+            <h2>Contact details</h2>
+            <p className="mt-6 text-sm font-medium">Registered office</p>
+            <address className="mt-2 not-italic text-sm leading-relaxed text-muted-foreground">
+              <span className="block text-foreground">{company.legalName}</span>
+              {company.addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+            <p className="mt-6 text-sm font-medium">Email</p>
+            <p className="mt-2">
+              <a className="link" href={`mailto:${company.email}`}>
+                {company.email}
+              </a>
+            </p>
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+              We review every enquiry within two business days. Where the project is specific, the reply
+              covers the scope and the next step.
+            </p>
+          </aside>
         </div>
       </section>
     </>
