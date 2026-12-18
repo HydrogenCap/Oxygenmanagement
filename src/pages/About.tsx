@@ -37,8 +37,8 @@ const About = () => {
             Oxygen Management restores heritage and overlooked buildings and holds them long-term.{" "}
             <Link className="link" to="/developments/abingdon-listed-hmo">
               A 34-bed Grade II* listed HMO in Abingdon
-            </Link>
-            , held long-term, is one of these projects.
+            </Link>{" "}
+            is one of these projects.
           </p>
         </section>
 

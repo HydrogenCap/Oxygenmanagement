@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { ProjectSections } from "@/components/ProjectSections";
 import { formatFacts, getDevelopment } from "@/lib/developments";
+import { projectSections } from "@/lib/projectSections";
 import { usePageMeta } from "@/lib/usePageMeta";
 import NotFound from "./NotFound";
 
@@ -56,7 +57,14 @@ const Development = () => {
         ) : null}
 
         <div className="mt-12 md:mt-16">
-          <ProjectSections gallery={project.gallery} />
+          <ProjectSections
+            gallery={project.gallery}
+            sections={
+              project.gallerySections
+                ? projectSections.filter((section) => project.gallerySections?.includes(section.id))
+                : undefined
+            }
+          />
         </div>
       </div>
     </article>

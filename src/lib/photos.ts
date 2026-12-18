@@ -57,7 +57,7 @@ export const photos = {
   plasterShell: photo("plaster-shell", "Unfinished rooms with bare plaster and a hanging bulb"),
   emptyRoom: photo("empty-room", "Empty room with a white-painted wall and exposed wiring"),
   paintedDoorway: photo("painted-doorway", "Doorway in a room being painted"),
-  stoneBeams: photo("stone-beams", "Stripped room with peeling plaster and a cracked ceiling"),
+  stoneBeams: photo("stone-beams", "Period room seen through a plastered arch, with timber ceiling beams"),
   bathPipes: photo("bath-pipes", "Bathroom basin with the waste pipes still exposed"),
   floorPlan: photo("floor-plan", "Floor plan drawing on a timber table"),
   planTools: photo("plan-tools", "Floor plan with a drill, screws and a spirit level"),

@@ -27,7 +27,7 @@ Each file is from [Pexels](https://www.pexels.com/) under the [Pexels License](h
 | plaster-shell.webp | https://www.pexels.com/photo/7937304/ | Pexels License |
 | empty-room.webp | https://www.pexels.com/photo/5404462/ | Pexels License |
 | painted-doorway.webp | https://www.pexels.com/photo/5768031/ | Pexels License |
-| stone-beams.webp | https://www.pexels.com/photo/27906722/ | Pexels License |
+| stone-beams.webp | https://www.pexels.com/photo/34188961/ | Pexels License |
 | bath-pipes.webp | https://www.pexels.com/photo/11273994/ | Pexels License |
 | floor-plan.webp | https://www.pexels.com/photo/4792483/ | Pexels License |
 | plan-tools.webp | https://www.pexels.com/photo/834892/ | Pexels License |

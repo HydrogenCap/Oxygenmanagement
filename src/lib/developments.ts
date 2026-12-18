@@ -1,4 +1,5 @@
 import { photos, type ProjectGallery, type SitePhoto } from "@/lib/photos";
+import type { GallerySectionId } from "@/lib/projectSections";
 
 export type ProjectSection = {
   title: string;
@@ -19,6 +20,7 @@ export type Project = {
   facts: ProjectFacts;
   image: SitePhoto;
   gallery: ProjectGallery;
+  gallerySections?: readonly GallerySectionId[];
   comparison?: {
     before: SitePhoto;
     after: SitePhoto;
@@ -109,6 +111,7 @@ export const developments: readonly Project[] = [
       rooms: photos.doorwayBedroom,
       communal: photos.smallKitchenette,
     },
+    gallerySections: ["plans"],
   },
   {
     slug: "banbury-hmo",

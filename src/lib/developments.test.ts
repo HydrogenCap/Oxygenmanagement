@@ -60,6 +60,8 @@ describe("developments", () => {
     expect(getDevelopment("bridgwater-new-builds")?.sections.map((section) => section.title)).toEqual([
       "The scheme",
     ]);
+    expect(getDevelopment("bridgwater-new-builds")?.gallerySections).toEqual(["plans"]);
+    expect(getDevelopment("abingdon-listed-hmo")?.gallerySections).toBeUndefined();
   });
 
   it("says held long-term for the Abingdon HMO", () => {
