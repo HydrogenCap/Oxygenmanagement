@@ -1,3 +1,5 @@
+import { photos, type ProjectGallery, type SitePhoto } from "@/lib/photos";
+
 export type ProjectGroup = "commercial" | "hmo";
 
 export type Project = {
@@ -9,7 +11,8 @@ export type Project = {
   summary: string;
   gaps: readonly string[];
   confirmFields?: readonly string[];
-  imageLabel: string;
+  image: SitePhoto;
+  gallery: ProjectGallery;
   compare: boolean;
 };
 
@@ -23,7 +26,14 @@ export const developments: readonly Project[] = [
     summary:
       "Ivy House is a commercial-to-residential conversion in Bridgwater, Somerset. It is large-scale co-living, with 17 en-suite bedrooms and 7 kitchenettes. The scope is design, construction and fit-out.",
     gaps: ["[to confirm: project status]"],
-    imageLabel: "Ivy House, exterior",
+    image: photos.studioKitchen,
+    gallery: {
+      before: photos.plasterShell,
+      plans: photos.floorPlan,
+      progress: photos.brickShell,
+      rooms: photos.doorwayBedroom,
+      communal: photos.heroLiving,
+    },
     compare: true,
   },
   {
@@ -34,7 +44,14 @@ export const developments: readonly Project[] = [
     kind: "HMO conversion",
     summary: "Banbury is an HMO conversion.",
     gaps: ["[to confirm: project status]", "[to confirm: address and scope]"],
-    imageLabel: "Banbury, exterior",
+    image: photos.platformBedroom,
+    gallery: {
+      before: photos.emptyRoom,
+      plans: photos.planTools,
+      progress: photos.renoTools,
+      rooms: photos.atticBedroom,
+      communal: photos.smallKitchenette,
+    },
     compare: false,
   },
   {
@@ -45,7 +62,14 @@ export const developments: readonly Project[] = [
     kind: "HMO conversion",
     summary: "Cheltenham is an HMO conversion.",
     gaps: ["[to confirm: project status]", "[to confirm: address and scope]"],
-    imageLabel: "Cheltenham, exterior",
+    image: photos.timberBathroom,
+    gallery: {
+      before: photos.paintedDoorway,
+      plans: photos.drawingTable,
+      progress: photos.ladderRoom,
+      rooms: photos.stoneBathroom,
+      communal: photos.kitchenetteBath,
+    },
     compare: false,
   },
   {
@@ -56,7 +80,14 @@ export const developments: readonly Project[] = [
     kind: "HMO conversion",
     summary: "Croydon is an HMO conversion.",
     gaps: ["[to confirm: project status]", "[to confirm: address and scope]"],
-    imageLabel: "Croydon, exterior",
+    image: photos.windowKitchenette,
+    gallery: {
+      before: photos.strippedChimney,
+      plans: photos.floorPlan,
+      progress: photos.brickStone,
+      rooms: photos.metroShower,
+      communal: photos.brickShelves,
+    },
     compare: false,
   },
   {
@@ -69,7 +100,14 @@ export const developments: readonly Project[] = [
       "Knowl House is a Grade II* listed detached building in Abingdon, Oxfordshire, converted to an HMO.",
     gaps: [],
     confirmFields: ["Status", "Scope", "Room count"],
-    imageLabel: "Knowl House, exterior",
+    image: photos.brickStaircase,
+    gallery: {
+      before: photos.stoneBeams,
+      plans: photos.planTools,
+      progress: photos.brickRail,
+      rooms: photos.platformBedroom,
+      communal: photos.brickLiving,
+    },
     compare: false,
   },
   {
@@ -81,7 +119,14 @@ export const developments: readonly Project[] = [
     summary: "Aldrich Road is a semi-detached house in Oxford, converted to an HMO.",
     gaps: [],
     confirmFields: ["Status", "Scope", "Room count"],
-    imageLabel: "Aldrich Road, exterior",
+    image: photos.linenBedroom,
+    gallery: {
+      before: photos.bathPipes,
+      plans: photos.drawingTable,
+      progress: photos.renoTools,
+      rooms: photos.stoneBasin,
+      communal: photos.studioKitchen,
+    },
     compare: false,
   },
 ];

@@ -1,7 +1,8 @@
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+import { Photo } from "@/components/Photo";
+import type { ProjectGallery } from "@/lib/photos";
 import { projectSections } from "@/lib/projectSections";
 
-export function ProjectSections({ name }: { name: string }) {
+export function ProjectSections({ gallery }: { gallery: ProjectGallery }) {
   return (
     <section aria-labelledby="gallery-heading">
       <h2 id="gallery-heading">Photographs</h2>
@@ -9,7 +10,7 @@ export function ProjectSections({ name }: { name: string }) {
         {projectSections.map((section) => (
           <li key={section.id} id={section.id} className="scroll-mt-24">
             <figure>
-              <ImagePlaceholder label={`${name}, ${section.suffix}`} ratio="card" />
+              <Photo photo={gallery[section.id]} ratio="card" />
               <figcaption className="mt-2 text-sm font-medium">{section.title}</figcaption>
             </figure>
           </li>

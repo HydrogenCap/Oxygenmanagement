@@ -3,6 +3,7 @@ import { BeforeAfter } from "@/components/BeforeAfter";
 import { GapNote } from "@/components/GapNote";
 import { ProjectSections } from "@/components/ProjectSections";
 import { getDevelopment } from "@/lib/developments";
+import { ivyCompare } from "@/lib/photos";
 import { usePageMeta } from "@/lib/usePageMeta";
 import NotFound from "./NotFound";
 
@@ -54,13 +55,13 @@ const Development = () => {
           <section id="comparison" aria-labelledby="comparison-heading" className="scroll-mt-24">
             <h2 id="comparison-heading">Before and after</h2>
             <div className="mt-6 max-w-4xl">
-              <BeforeAfter beforeLabel={`${project.name}, before`} afterLabel={`${project.name}, after`} />
+              <BeforeAfter before={ivyCompare.before} after={ivyCompare.after} />
             </div>
           </section>
         ) : null}
 
         <div className={project.compare ? "mt-12 md:mt-16" : undefined}>
-          <ProjectSections name={project.name} />
+          <ProjectSections gallery={project.gallery} />
         </div>
       </div>
     </article>
